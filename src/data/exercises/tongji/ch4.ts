@@ -1,0 +1,47 @@
+import type { Exercise } from '../types'
+
+const s41: Exercise[] = [
+  { id: 'q-tj-4-1-b1', sectionId: 'tj-4-1', difficulty: 'basic', kind: 'choice', stem: '不定积分 $\\int f(x)\\,dx$ 表示', options: ['导数', '定积分', '一个原函数', '全体原函数'], answer: 'D', analysis: ['不定积分是全体原函数 $F(x)+C$。'], source: '课程例题改编' },
+  { id: 'q-tj-4-1-b2', sectionId: 'tj-4-1', difficulty: 'basic', kind: 'choice', stem: '$\\int 2x\\,dx$ 等于', options: ['$2x^2+C$', '$\\dfrac{x^2}{2}+C$', '$x^2+C$', '$x^2$'], answer: 'C', answerLatex: 'x^2+C', analysis: ['$\\int 2x\\,dx=x^2+C$。'], source: '课程例题改编' },
+  { id: 'q-tj-4-1-i1', sectionId: 'tj-4-1', difficulty: 'intermediate', kind: 'choice', stem: '$\\int\\cos x\\,dx=$', options: ['$\\sin x+C$', '$-\\sin x+C$', '$-\\cos x+C$', '$\\cos x+C$'], answer: 'A', analysis: ['$(\\sin x)\'=\\cos x$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-1-i2', sectionId: 'tj-4-1', difficulty: 'intermediate', kind: 'choice', stem: '$\\int e^x\\,dx$ 等于', options: ['$-e^x+C$', '$xe^x+C$', '$e^x+C$', '$e^{x+1}+C$'], answer: 'C', answerLatex: 'e^x+C', analysis: ['$(e^x)\'=e^x$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-1-i3', sectionId: 'tj-4-1', difficulty: 'intermediate', kind: 'choice', stem: '$\\left(\\int f(x)\\,dx\\right)\'=$', options: ['$f(x)$', '$F(x)$', '$0$', '$f\'(x)$'], answer: 'A', analysis: ['不定积分求导还原为被积函数。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-1-i4', sectionId: 'tj-4-1', difficulty: 'intermediate', kind: 'choice', stem: '$\\int\\dfrac{1}{x}\\,dx\\ (x>0)$ 等于', options: ['$x\\ln x+C$', '$\\ln x+C$', '$-\\ln x+C$', '$\\dfrac{1}{x^2}+C$'], answer: 'B', answerLatex: '\\ln x+C', analysis: ['$(\\ln x)\'=\\dfrac{1}{x}$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-1-a1', sectionId: 'tj-4-1', difficulty: 'advanced', kind: 'choice', stem: '$\\int\\sec^2 x\\,dx=$', options: ['$\\sec x+C$', '$\\cot x+C$', '$\\tan x+C$', '$-\\tan x+C$'], answer: 'C', analysis: ['$(\\tan x)\'=\\sec^2 x$。'], source: '考研真题改编' },
+  { id: 'q-tj-4-1-a2', sectionId: 'tj-4-1', difficulty: 'advanced', kind: 'choice', stem: '$\\int\\dfrac{1}{1+x^2}\\,dx$ 等于', options: ['$\\arcsin x+C$', '$\\ln(1+x^2)+C$', '$\\dfrac{x}{1+x^2}+C$', '$\\arctan x+C$'], answer: 'D', answerLatex: '\\arctan x+C', analysis: ['$(\\arctan x)\'=\\dfrac{1}{1+x^2}$。'], source: '考研真题改编' },
+]
+
+const s42: Exercise[] = [
+  { id: 'q-tj-4-2-b1', sectionId: 'tj-4-2', difficulty: 'basic', kind: 'choice', stem: '第一换元积分法又称', options: ['分部积分法', '有理化法', '待定系数法', '凑微分法'], answer: 'D', analysis: ['第一换元法即凑微分法。'], source: '课程例题改编' },
+  { id: 'q-tj-4-2-b2', sectionId: 'tj-4-2', difficulty: 'basic', kind: 'choice', stem: '$\\int\\sin x\\,dx$ 等于', options: ['$-\\sin x+C$', '$\\sin x+C$', '$\\cos x+C$', '$-\\cos x+C$'], answer: 'D', answerLatex: '-\\cos x+C', analysis: ['$(\\cos x)\'=-\\sin x$。'], source: '课程例题改编' },
+  { id: 'q-tj-4-2-i1', sectionId: 'tj-4-2', difficulty: 'intermediate', kind: 'choice', stem: '$\\int f(ax+b)\\,dx=$（$F\'=f$）', options: ['$F(ax+b)+C$', '$\\dfrac{1}{a}F(ax+b)+C$', '$aF(ax+b)+C$', '$F(x)+C$'], answer: 'B', analysis: ['凑微分 $dx=\\dfrac{1}{a}d(ax+b)$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-2-i2', sectionId: 'tj-4-2', difficulty: 'intermediate', kind: 'blank', stem: '设 $\\int f(x)\\,dx=F(x)+C$，则 $\\int f(3x)\\,dx=\\dfrac{1}{k}F(3x)+C$ 中 $k=$____（填数字）', answer: '3', answerLatex: '3', analysis: ['凑微分得系数 $\\dfrac{1}{3}$，故 $k=3$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-2-i3', sectionId: 'tj-4-2', difficulty: 'intermediate', kind: 'choice', stem: '第二换元法常用于处理', options: ['纯对数函数', '多项式', '纯指数函数', '含根式的被积函数'], answer: 'D', analysis: ['三角代换等第二换元法用于消去根式。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-2-i4', sectionId: 'tj-4-2', difficulty: 'intermediate', kind: 'choice', stem: '$\\int\\dfrac{1}{\\sqrt{1-x^2}}\\,dx$ 等于', options: ['$\\ln\\left|x+\\sqrt{1-x^2}\\right|+C$', '$\\arccos x+C$', '$\\arctan x+C$', '$\\arcsin x+C$'], answer: 'D', answerLatex: '\\arcsin x+C', analysis: ['$(\\arcsin x)\'=\\dfrac{1}{\\sqrt{1-x^2}}$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-2-a1', sectionId: 'tj-4-2', difficulty: 'advanced', kind: 'choice', stem: '设 $a>0$。计算 $\\int\\sqrt{a^2-x^2}\\,dx$ 时，下列哪种代换采用正弦主值支并可消去根式？', options: ['$x=a\\sec t$', '$x=t^2$', '$x=a\\sin t$', '$x=a\\tan t$'], answer: 'C', analysis: ['取 $x=a\\sin t$，$-\\pi/2<t<\\pi/2$。此时 $\\cos t>0$，根式化为 $a\\cos t$。'], source: '考研真题改编' },
+  { id: 'q-tj-4-2-a2', sectionId: 'tj-4-2', difficulty: 'advanced', kind: 'choice', stem: '$\\int\\sec x\\tan x\\,dx$ 等于', options: ['$-\\sec x+C$', '$\\csc x+C$', '$\\sec x+C$', '$\\tan x+C$'], answer: 'C', answerLatex: '\\sec x+C', analysis: ['$(\\sec x)\'=\\sec x\\tan x$。'], source: '考研真题改编' },
+]
+
+const s43: Exercise[] = [
+  { id: 'q-tj-4-3-b1', sectionId: 'tj-4-3', difficulty: 'basic', kind: 'choice', stem: '分部积分公式 $\\int u\\,dv=$', options: ['$u\'v$', '$\\int u\'v$', '$uv-\\int v\\,du$', '$uv+\\int v\\,du$'], answer: 'C', analysis: ['分部积分公式。'], source: '课程例题改编' },
+  { id: 'q-tj-4-3-b2', sectionId: 'tj-4-3', difficulty: 'basic', kind: 'blank', stem: '计算 $\\int xe^x\\,dx$ 取 $u=x,\\ dv=e^x dx$，则 $du=$____$\\,dx$（填数字）', answer: '1', answerLatex: '1', analysis: ['$u=x$，$du=1\\,dx$。'], source: '课程例题改编' },
+  { id: 'q-tj-4-3-i1', sectionId: 'tj-4-3', difficulty: 'intermediate', kind: 'choice', stem: '$\\int\\ln x\\,dx=$', options: ['$x\\ln x-x+C$', '$x\\ln x+C$', '$\\dfrac{\\ln x}{x}+C$', '$x\\ln x+x+C$'], answer: 'A', analysis: ['分部积分：$x\\ln x-\\int dx=x\\ln x-x+C$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-3-i2', sectionId: 'tj-4-3', difficulty: 'intermediate', kind: 'choice', stem: '用分部积分计算 $\\int x\\cos x\\,dx$。若要使分部后的余积分只含三角函数，以下哪组取法合适？', options: ['$u=x,\\ dv=x\\,dx$', '$u=\\cos x,\\ dv=x\\,dx$', '$u=x,\\ dv=\\cos x\\,dx$', '任意'], answer: 'C', analysis: ['取 $u=x$ 求导降次，$dv=\\cos x\\,dx$ 易积分。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-3-i3', sectionId: 'tj-4-3', difficulty: 'intermediate', kind: 'blank', stem: '$\\int\\ln x\\,dx=x\\ln x-$____$+C$（填函数）', answer: 'x', accept: [], answerLatex: 'x', analysis: ['分部积分得 $x\\ln x-x+C$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-3-i4', sectionId: 'tj-4-3', difficulty: 'intermediate', kind: 'choice', stem: '计算 $\\int e^x\\sin x\\,dx$ 需分部积分____次后解方程', options: ['$2$', '$3$', '$1$', '$0$'], answer: 'A', analysis: ['两次分部后原积分重现，移项解出。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-3-a1', sectionId: 'tj-4-3', difficulty: 'advanced', kind: 'choice', stem: '$\\int x^2 e^x\\,dx=$', options: ['$x^2e^x+C$', '$(x^2+2x+2)e^x+C$', '$(x^2-2)e^x+C$', '$(x^2-2x+2)e^x+C$'], answer: 'D', analysis: ['两次分部积分得 $(x^2-2x+2)e^x+C$。'], source: '考研真题改编' },
+  { id: 'q-tj-4-3-a2', sectionId: 'tj-4-3', difficulty: 'advanced', kind: 'choice', stem: '$\\int_0^{\\pi/2} x\\cos x\\,dx$ 等于', options: ['$1-\\dfrac{\\pi}{2}$', '$\\dfrac{\\pi}{2}+1$', '$\\dfrac{\\pi}{2}-1$', '$\\dfrac{\\pi}{2}$'], answer: 'C', answerLatex: '\\dfrac{\\pi}{2}-1', analysis: ['分部积分：$[x\\sin x+\\cos x]_0^{\\pi/2}=\\dfrac{\\pi}{2}-1$。'], source: '考研真题改编' },
+]
+
+const s44: Exercise[] = [
+  { id: 'q-tj-4-4-b1', sectionId: 'tj-4-4', difficulty: 'basic', kind: 'choice', stem: '有理函数是指', options: ['含三角函数的式', '两个多项式之比', '含根式的函数', '含指数的式'], answer: 'B', analysis: ['有理函数 $=\\dfrac{P(x)}{Q(x)}$，$P,Q$ 为多项式。'], source: '课程例题改编' },
+  { id: 'q-tj-4-4-b2', sectionId: 'tj-4-4', difficulty: 'basic', kind: 'blank', stem: '真分式指分子次数____分母次数（填「小于」或「大于」）', answer: '小于', accept: ['低于', '<'], analysis: ['真分式：分子次数低于分母次数。'], source: '课程例题改编' },
+  { id: 'q-tj-4-4-i1', sectionId: 'tj-4-4', difficulty: 'intermediate', kind: 'choice', stem: '有理函数积分的基本方法是', options: ['分部积分', '部分分式分解', '泰勒展开', '极坐标换元'], answer: 'B', analysis: ['把有理函数分解为部分分式后逐项积分。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-4-i2', sectionId: 'tj-4-4', difficulty: 'intermediate', kind: 'choice', stem: '$\\dfrac{1}{x^2-1}$ 的部分分式分解为', options: ['$\\dfrac{1}{2}\\!\\left(\\dfrac{1}{x-1}-\\dfrac{1}{x+1}\\right)$', '$\\dfrac{1}{2}\\!\\left(\\dfrac{1}{x-1}+\\dfrac{1}{x+1}\\right)$', '$\\dfrac{1}{x^2-1}$', '$\\dfrac{1}{x-1}+\\dfrac{1}{x+1}$'], answer: 'A', analysis: ['$\\dfrac{1}{x^2-1}=\\dfrac{1}{2}\\!\\left(\\dfrac{1}{x-1}-\\dfrac{1}{x+1}\\right)$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-4-i3', sectionId: 'tj-4-4', difficulty: 'intermediate', kind: 'choice', stem: '$\\int\\dfrac{1}{x-1}\\,dx\\ (x>1)$ 等于', options: ['$\\ln(x+1)+C$', '$-\\dfrac{1}{(x-1)^2}+C$', '$\\ln(x-1)+C$', '$\\dfrac{1}{x-1}+C$'], answer: 'C', answerLatex: '\\ln(x-1)+C', analysis: ['$\\int\\dfrac{1}{x-1}dx=\\ln(x-1)+C$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-4-i4', sectionId: 'tj-4-4', difficulty: 'intermediate', kind: 'choice', stem: '假分式积分前应先', options: ['直接积分', '换元', '分部积分', '用多项式除法化为整式加真分式'], answer: 'D', analysis: ['假分式先做除法分离出多项式部分。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-4-4-a1', sectionId: 'tj-4-4', difficulty: 'advanced', kind: 'choice', stem: '$\\int\\dfrac{1}{x^2+1}\\,dx=$', options: ['$\\tan x+C$', '$\\arcsin x+C$', '$\\ln x+C$', '$\\arctan x+C$'], answer: 'D', analysis: ['基本积分公式。'], source: '考研真题改编' },
+  { id: 'q-tj-4-4-a2', sectionId: 'tj-4-4', difficulty: 'advanced', kind: 'choice', stem: '设 $\\int\\dfrac{1}{x^2-1}\\,dx=\\dfrac{1}{2}\\ln|u|+C$，则 $u$ 等于', options: ['$\\dfrac{x-1}{x+1}$', '$x^2-1$', '$\\dfrac{x+1}{x-1}$', '$\\dfrac{1}{x^2-1}$'], answer: 'A', answerLatex: '\\dfrac{x-1}{x+1}', analysis: ['部分分式积分得 $\\dfrac{1}{2}\\ln\\left|\\dfrac{x-1}{x+1}\\right|+C$。'], source: '考研真题改编' },
+]
+
+export const ch4: Exercise[] = [...s41, ...s42, ...s43, ...s44]

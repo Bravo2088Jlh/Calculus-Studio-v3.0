@@ -1,0 +1,58 @@
+import type { Exercise } from '../types'
+
+const s31: Exercise[] = [
+  { id: 'q-pk-3-1-b1', sectionId: 'pk-3-1', difficulty: 'basic', kind: 'choice', stem: '第一换元法（凑微分法）的核心是', options: ['分部积分', '有理化', '凑出 $du$ 的形式', '求导'], answer: 'C', analysis: ['把被积式凑成 $f(u)\\,du$，再套用基本积分公式。'], source: '课程例题改编' },
+  { id: 'q-pk-3-1-b2', sectionId: 'pk-3-1', difficulty: 'basic', kind: 'blank', stem: '$\\int2x\\,e^{x^2}\\,dx=e^{x^2}+$____（填积分常数记号）', answer: 'C', accept: [], answerLatex: 'C', analysis: ['凑微分 $d(x^2)=2x\\,dx$，$\\int e^{x^2}d(x^2)=e^{x^2}+C$。'], source: '课程例题改编' },
+  { id: 'q-pk-3-1-i1', sectionId: 'pk-3-1', difficulty: 'intermediate', kind: 'choice', stem: '$\\int f(ax+b)\\,dx=$（$F\'=f$）', options: ['$F(ax+b)$', '$F(x)$', '$\\dfrac{1}{a}F(ax+b)+C$', '$aF$'], answer: 'C', analysis: ['线性换元须补系数 $\\dfrac{1}{a}$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-1-i2', sectionId: 'pk-3-1', difficulty: 'intermediate', kind: 'choice', stem: '第二换元法常用于处理', options: ['含根式的被积函数', '多项式', '指数函数', '对数函数'], answer: 'A', analysis: ['第二换元（如三角代换、根式代换）主要用于消去根号。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-1-i3', sectionId: 'pk-3-1', difficulty: 'intermediate', kind: 'choice', stem: '$\\int\\cos(2x)\\,dx$ 等于', options: ['$-\\dfrac{1}{2}\\sin(2x)+C$', '$\\sin(2x)+C$', '$\\dfrac{1}{2}\\sin(2x)+C$', '$2\\sin(2x)+C$'], answer: 'C', answerLatex: '\\dfrac{1}{2}\\sin(2x)+C', analysis: ['$\\int\\cos(2x)dx=\\dfrac{1}{2}\\sin(2x)+C$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-1-i4', sectionId: 'pk-3-1', difficulty: 'intermediate', kind: 'choice', stem: '设 $a>0$。含 $\\sqrt{a^2-x^2}$ 的积分若在正弦主值区间换元，应令 $x=$', options: ['$a\\sec t$', '$a\\sin t$', '$a\\tan t$', '$a\\cot t$'], answer: 'B', analysis: ['取 $x=a\\sin t$，$-\\pi/2<t<\\pi/2$，则 $\\sqrt{a^2-x^2}=a|\\cos t|=a\\cos t$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-1-a1', sectionId: 'pk-3-1', difficulty: 'advanced', kind: 'choice', stem: '含 $\\sqrt{x^2+a^2}$ 时，三角代换令 $x=$', options: ['$a\\cos t$', '$a\\tan t$', '$a\\sec t$', '$a\\sin t$'], answer: 'B', analysis: ['$x=a\\tan t$ 使 $\\sqrt{x^2+a^2}=a\\sec t$。'], source: '考研真题改编' },
+  { id: 'q-pk-3-1-a2', sectionId: 'pk-3-1', difficulty: 'advanced', kind: 'blank', stem: '$\\int\\dfrac{1}{1+x^2}\\,dx$ 经 $x=\\tan t$ 换元后化为 $\\int$____$\\,dt$', answer: '1', answerLatex: '1', analysis: ['$dx=\\sec^2t\\,dt$，$\\dfrac{1}{1+\\tan^2t}=\\cos^2t$，相乘得 $1$，故化为 $\\int1\\,dt$。'], source: '考研真题改编' },
+]
+
+const s32: Exercise[] = [
+  { id: 'q-pk-3-2-b1', sectionId: 'pk-3-2', difficulty: 'basic', kind: 'choice', stem: '分部积分公式 $\\int u\\,dv=$', options: ['$uv$', '$uv-\\int v\\,du$', '$uv+\\int v\\,du$', '$\\int v\\,du$'], answer: 'B', analysis: ['分部积分 $\\int u\\,dv=uv-\\int v\\,du$。'], source: '课程例题改编' },
+  { id: 'q-pk-3-2-b2', sectionId: 'pk-3-2', difficulty: 'basic', kind: 'choice', stem: '$\\int x e^x\\,dx$ 等于', options: ['$xe^x-e^x+C$', '$xe^x+e^x+C$', '$xe^x-x+C$', '$\\dfrac{x^2}{2}e^x+C$'], answer: 'A', answerLatex: 'xe^x-e^x+C', analysis: ['取 $u=x,dv=e^xdx$，$\\int xe^xdx=xe^x-\\int e^xdx=xe^x-e^x+C$。'], source: '课程例题改编' },
+  { id: 'q-pk-3-2-i1', sectionId: 'pk-3-2', difficulty: 'intermediate', kind: 'choice', stem: '分部积分选取 $u$ 的优先次序口诀是', options: ['指三反对幂', '任意选取', '反对幂指三', '幂指三反对'], answer: 'C', analysis: ['「反对幂指三」：反三角、对数、幂、指数、三角，排前者优先选作 $u$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-2-i2', sectionId: 'pk-3-2', difficulty: 'intermediate', kind: 'choice', stem: '$\\int\\ln x\\,dx=$', options: ['$x\\ln x$', '$x$', '$x\\ln x-x+C$', '$\\dfrac{\\ln x}{x}$'], answer: 'C', analysis: ['取 $u=\\ln x,dv=dx$，$\\int\\ln x\\,dx=x\\ln x-\\int x\\cdot\\dfrac{1}{x}dx=x\\ln x-x+C$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-2-i3', sectionId: 'pk-3-2', difficulty: 'intermediate', kind: 'choice', stem: '$\\int x\\cos x\\,dx$ 等于', options: ['$x\\sin x-\\cos x+C$', '$x\\cos x-\\sin x+C$', '$x\\sin x+\\cos x+C$', '$x\\cos x+\\sin x+C$'], answer: 'C', answerLatex: 'x\\sin x+\\cos x+C', analysis: ['$\\int x\\cos x\\,dx=x\\sin x-\\int\\sin x\\,dx=x\\sin x+\\cos x+C$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-2-i4', sectionId: 'pk-3-2', difficulty: 'intermediate', kind: 'choice', stem: '分部积分法是____的逆用', options: ['和求导法则', '商求导法则', '乘积求导法则', '链式法则'], answer: 'C', analysis: ['由 $(uv)\'=u\'v+uv\'$ 移项积分即得分部积分公式。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-2-a1', sectionId: 'pk-3-2', difficulty: 'advanced', kind: 'choice', stem: '$\\int x^2 e^x\\,dx$ 需分部积分____次', options: ['$1$', '$0$', '$2$', '$3$'], answer: 'C', analysis: ['幂次 $x^2$ 每分部一次降一阶，需 $2$ 次化为 $\\int e^xdx$。'], source: '考研真题改编' },
+  { id: 'q-pk-3-2-a2', sectionId: 'pk-3-2', difficulty: 'advanced', kind: 'choice', stem: '计算 $\\int\\ln x\\,dx$ 时，应取 $u$ 等于', options: ['$\\ln x$', '$\\dfrac{1}{x}$', '$x$', '$x\\ln x$'], answer: 'A', answerLatex: '\\ln x', analysis: ['按「反对幂指三」，对数 $\\ln x$ 优先选作 $u$，$dv=dx$。'], source: '考研真题改编' },
+]
+
+const s33: Exercise[] = [
+  { id: 'q-pk-3-3-b1', sectionId: 'pk-3-3', difficulty: 'basic', kind: 'choice', stem: '有理函数是____之比', options: ['两个多项式', '两个三角函数', '两个对数函数', '两个指数函数'], answer: 'A', analysis: ['有理函数 $\\dfrac{P(x)}{Q(x)}$，$P,Q$ 为多项式。'], source: '课程例题改编' },
+  { id: 'q-pk-3-3-b2', sectionId: 'pk-3-3', difficulty: 'basic', kind: 'blank', stem: '真分式指分子次数____分母次数（两字）', answer: '小于', accept: ['低于'], analysis: ['真分式：分子次数严格小于分母次数；否则为假分式。'], source: '课程例题改编' },
+  { id: 'q-pk-3-3-i1', sectionId: 'pk-3-3', difficulty: 'intermediate', kind: 'choice', stem: '部分分式分解用于', options: ['求导', '有理函数积分', '级数', '求极限'], answer: 'B', analysis: ['把真分式拆成若干简单分式之和，逐项积分。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-3-i2', sectionId: 'pk-3-3', difficulty: 'intermediate', kind: 'choice', stem: '$\\dfrac{1}{x^2-1}$ 的部分分式分解为', options: ['无法分解', '$\\dfrac{1}{2}\\left(\\dfrac{1}{x-1}-\\dfrac{1}{x+1}\\right)$', '$\\dfrac{1}{x-1}+\\dfrac{1}{x+1}$', '$\\dfrac{1}{x^2-1}$'], answer: 'B', analysis: ['$\\dfrac{1}{(x-1)(x+1)}=\\dfrac{1}{2}\\left(\\dfrac{1}{x-1}-\\dfrac{1}{x+1}\\right)$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-3-i3', sectionId: 'pk-3-3', difficulty: 'intermediate', kind: 'blank', stem: '$\\int\\dfrac{1}{x-1}\\,dx=\\ln|x-1|+$____（填积分常数记号）', answer: 'C', accept: [], answerLatex: 'C', analysis: ['基本积分 $\\int\\dfrac{1}{x-1}dx=\\ln|x-1|+C$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-3-i4', sectionId: 'pk-3-3', difficulty: 'intermediate', kind: 'choice', stem: '含 $\\sqrt{ax+b}$ 的积分可用____有理化', options: ['三角代换', '分部积分', '凑微分', '根式代换'], answer: 'D', analysis: ['令 $t=\\sqrt{ax+b}$ 可消去根号，化为有理函数积分。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-3-a1', sectionId: 'pk-3-3', difficulty: 'advanced', kind: 'choice', stem: '假分式积分前先做____化为多项式与真分式之和', options: ['分部', '多项式除法', '换元', '求导'], answer: 'B', analysis: ['假分式先用带余除法分出多项式部分，余下真分式再部分分式分解。'], source: '考研真题改编' },
+  { id: 'q-pk-3-3-a2', sectionId: 'pk-3-3', difficulty: 'advanced', kind: 'choice', stem: '$\\dfrac{1}{x(x+1)}=\\dfrac{1}{x}-\\dfrac{1}{u}$，其中 $u$ 等于', options: ['$x-1$', '$x+1$', '$1-x$', '$x$'], answer: 'B', answerLatex: 'x+1', analysis: ['$\\dfrac{1}{x(x+1)}=\\dfrac{1}{x}-\\dfrac{1}{x+1}$（通分验证分子为 $1$），故 $u=x+1$。'], source: '考研真题改编' },
+]
+
+const s34: Exercise[] = [
+  { id: 'q-pk-3-4-b1', sectionId: 'pk-3-4', difficulty: 'basic', kind: 'choice', stem: '定积分换元时必须同时更换', options: ['被积函数名称', '常数', '变量字母', '积分上下限'], answer: 'D', analysis: ['定积分换元「换元必换限」，新变量对应新的上下限。'], source: '课程例题改编' },
+  { id: 'q-pk-3-4-b2', sectionId: 'pk-3-4', difficulty: 'basic', kind: 'blank', stem: '定积分换元并换限后，____回代原变量（两字）', answer: '不必', accept: ['不用', '无需'], analysis: ['换限后直接对新变量求值，无需回代（区别于不定积分）。'], source: '课程例题改编' },
+  { id: 'q-pk-3-4-i1', sectionId: 'pk-3-4', difficulty: 'intermediate', kind: 'choice', stem: '定积分分部公式 $\\int_a^b u\\,dv=$', options: ['$\\int v\\,du$', '$[uv]_a^b-\\int_a^b v\\,du$', '$[uv]$', '$uv-\\int v\\,du$'], answer: 'B', analysis: ['定积分分部：$\\int_a^b u\\,dv=[uv]_a^b-\\int_a^b v\\,du$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-4-i2', sectionId: 'pk-3-4', difficulty: 'intermediate', kind: 'choice', stem: '奇函数在对称区间 $[-a,a]$ 上的定积分等于', options: ['不定', '$\\int_0^a f$', '$0$', '$2\\int_0^a f$'], answer: 'C', analysis: ['奇函数图像关于原点对称，对称区间上正负面积相消，积分为 $0$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-4-i3', sectionId: 'pk-3-4', difficulty: 'intermediate', kind: 'blank', stem: '$\\int_{-1}^1 x^3\\,dx=$____', answer: '0', answerLatex: '0', analysis: ['$x^3$ 是奇函数，对称区间 $[-1,1]$ 上积分为 $0$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-4-i4', sectionId: 'pk-3-4', difficulty: 'intermediate', kind: 'choice', stem: '偶函数在 $[-a,a]$ 上的定积分等于', options: ['$0$', '$\\int_0^a f\\,dx$', '不定', '$2\\int_0^a f\\,dx$'], answer: 'D', analysis: ['偶函数关于 $y$ 轴对称，对称区间积分等于半区间积分的 $2$ 倍。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-4-a1', sectionId: 'pk-3-4', difficulty: 'advanced', kind: 'choice', stem: '$\\int_0^{\\pi/2}\\sin^2 x\\,dx=$', options: ['$0$', '$1$', '$\\dfrac{\\pi}{4}$', '$\\dfrac{\\pi}{2}$'], answer: 'C', analysis: ['华里士公式（$n=2$ 偶）：$\\int_0^{\\pi/2}\\sin^2x\\,dx=\\dfrac{1}{2}\\cdot\\dfrac{\\pi}{2}=\\dfrac{\\pi}{4}$。'], source: '考研真题改编' },
+  { id: 'q-pk-3-4-a2', sectionId: 'pk-3-4', difficulty: 'advanced', kind: 'blank', stem: '$\\int_0^{\\pi/2}\\cos x\\,dx=$____', answer: '1', answerLatex: '1', analysis: ['$\\int_0^{\\pi/2}\\cos x\\,dx=\\sin x\\Big|_0^{\\pi/2}=1-0=1$。'], source: '考研真题改编' },
+]
+
+const s35: Exercise[] = [
+  { id: 'q-pk-3-5-b1', sectionId: 'pk-3-5', difficulty: 'basic', kind: 'choice', stem: '平面图形的面积用____计算', options: ['级数', '定积分', '极限', '导数'], answer: 'B', analysis: ['面积是定积分的典型几何应用。'], source: '课程例题改编' },
+  { id: 'q-pk-3-5-b2', sectionId: 'pk-3-5', difficulty: 'basic', kind: 'choice', stem: '$y=x$ 与 $x$ 轴在 $[0,1]$ 上围成图形的面积为', options: ['$\\dfrac{1}{2}$', '$\\dfrac{1}{3}$', '$2$', '$1$'], answer: 'A', answerLatex: '\\dfrac{1}{2}', analysis: ['$S=\\int_0^1 x\\,dx=\\dfrac{1}{2}$（直角三角形）。'], source: '课程例题改编' },
+  { id: 'q-pk-3-5-i1', sectionId: 'pk-3-5', difficulty: 'intermediate', kind: 'choice', stem: '曲线 $y=f(x)$ 绕 $x$ 轴旋转体体积 $V=$', options: ['$\\pi\\int_a^b y^2\\,dx$', '$\\int_a^b y^2\\,dx$', '$\\int_a^b y\\,dx$', '$\\pi\\int_a^b y\\,dx$'], answer: 'A', analysis: ['圆盘法：$V=\\pi\\int_a^b [f(x)]^2\\,dx$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-5-i2', sectionId: 'pk-3-5', difficulty: 'intermediate', kind: 'choice', stem: '曲线弧长公式 $s=$', options: ['$\\int_a^b\\sqrt{1+y^2}\\,dx$', '$\\int_a^b y\\,dx$', '$\\int_a^b\\sqrt{1+y\'^2}\\,dx$', '$\\int_a^b y\'\\,dx$'], answer: 'C', analysis: ['弧长 $s=\\int_a^b\\sqrt{1+(y\')^2}\\,dx$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-5-i3', sectionId: 'pk-3-5', difficulty: 'intermediate', kind: 'choice', stem: '$y=x^2$ 与 $x$ 轴在 $[0,1]$ 上围成的面积为', options: ['$\\dfrac{1}{2}$', '$1$', '$\\dfrac{2}{3}$', '$\\dfrac{1}{3}$'], answer: 'D', answerLatex: '\\dfrac{1}{3}', analysis: ['$S=\\int_0^1 x^2\\,dx=\\dfrac{1}{3}$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-5-i4', sectionId: 'pk-3-5', difficulty: 'intermediate', kind: 'choice', stem: '变力 $F(x)$ 沿直线做的功 $W=$', options: ['$\\int_a^b F(x)\\,dx$', '$F\\cdot x$', '$\\dfrac{F}{x}$', '$\\int_a^b F\'\\,dx$'], answer: 'A', analysis: ['变力做功 $W=\\int_a^b F(x)\\,dx$。'], source: '课后习题·期末模拟' },
+  { id: 'q-pk-3-5-a1', sectionId: 'pk-3-5', difficulty: 'advanced', kind: 'choice', stem: '绕 $y$ 轴旋转用柱壳法（区域 $0\\le a\\le x\\le b,\\ 0\\le y\\le f(x)$），体积 $V=$', options: ['$\\int_a^b y\\,dx$', '$2\\pi\\int_a^b y\\,dx$', '$2\\pi\\int_a^b x\\,y\\,dx$', '$\\pi\\int_a^b y^2\\,dx$'], answer: 'C', analysis: ['柱壳法：$V=2\\pi\\int_a^b x\\,f(x)\\,dx$（半径 $x$、高 $y$、厚 $dx$），要求 $a\\ge0$（区域在 $y$ 轴同侧，柱壳半径非负）。'], source: '考研真题改编' },
+  { id: 'q-pk-3-5-a2', sectionId: 'pk-3-5', difficulty: 'advanced', kind: 'blank', stem: '$y=1$ 在 $[0,2]$ 上绕 $x$ 轴旋转所得体积为____$\\pi$', answer: '2', answerLatex: '2', analysis: ['$V=\\pi\\int_0^2 1^2\\,dx=\\pi\\cdot2=2\\pi$，系数 $2$。'], source: '考研真题改编' },
+]
+
+export const ch3: Exercise[] = [...s31, ...s32, ...s33, ...s34, ...s35]

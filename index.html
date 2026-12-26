@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Calculus Studio — 面向大学生的高等数学本地化学习平台，支持大连理工大学、同济大学、北京大学三版教材体系。" />
+    <title>Calculus Studio · 高等数学学习平台</title>
+    <script>
+      // 首屏绘制前按时间挂上 .dark，规则与 src/services/theme.ts 保持一致：07:00–18:00 浅色，其余深色。
+      (function () {
+        var m = new Date().getHours() * 60 + new Date().getMinutes()
+        var dark = m < 420 || m >= 1080
+        document.documentElement.classList.toggle('dark', dark)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+    <style>
+      /* 样式表加载完成前的底色，避免深色时段出现白闪 */
+      html { background: #f6f8fa }
+      html.dark { background: #0b1420 }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

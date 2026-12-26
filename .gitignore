@@ -1,0 +1,78 @@
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+.turbo/
+.vite/
+*.tsbuildinfo
+
+# Local scratch, QA output and archives
+.scratch/
+qa-artifacts/
+output/
+probe-site/
+calculus-showcase-video/
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.bak
+*.backup
+
+# Environment files, credentials and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*id_rsa*
+*id_ed25519*
+*credentials*
+*secrets*
+
+# Databases, user data and runtime state
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlitedb
+*.dump
+*.data
+user-data/
+learning-records/
+backups/
+
+# Qoder deployment descriptors and private working data
+*.qoder.site
+.qoder/
+.sources/
+.pku/
+.tongji/
+.tj8/
+.dut-audit/
+site-3.0/web/
+
+# Original courseware and document resources
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.odt
+*.epub
+*.djvu
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo

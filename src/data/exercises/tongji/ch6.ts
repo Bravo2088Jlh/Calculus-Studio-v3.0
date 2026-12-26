@@ -1,0 +1,36 @@
+import type { Exercise } from '../types'
+
+const s61: Exercise[] = [
+  { id: 'q-tj-6-1-b1', sectionId: 'tj-6-1', difficulty: 'basic', kind: 'choice', stem: '元素法（微元法）的核心是', options: ['求导', '取微元 $dA=f(x)\\,dx$ 再积分', '换元', '取极限'], answer: 'B', analysis: ['局部以直代曲取微元，再积分累加。'], source: '课程例题改编' },
+  { id: 'q-tj-6-1-b2', sectionId: 'tj-6-1', difficulty: 'basic', kind: 'choice', stem: '$f(x)\\ge 0$ 时，面积微元 $dA$ 等于', options: ['$f(x)\\,dx$', '$f\'(x)\\,dx$', '$dx$', '$x\\,dx$'], answer: 'A', answerLatex: 'f(x)\\,dx', analysis: ['$dA=f(x)\\,dx$。'], source: '课程例题改编' },
+  { id: 'q-tj-6-1-i1', sectionId: 'tj-6-1', difficulty: 'intermediate', kind: 'choice', stem: '元素法适用的前提是所求量', options: ['对区间具有可加性', '连续', '可导', '单调'], answer: 'A', analysis: ['所求量须对区间可加，才能用微元积分。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-1-i2', sectionId: 'tj-6-1', difficulty: 'intermediate', kind: 'choice', stem: '微元 $dA$ 应是增量 $\\Delta A$ 的', options: ['高阶无穷小', '线性主部', '任意近似', '等价量'], answer: 'B', analysis: ['$dA$ 是 $\\Delta A$ 的线性主部，误差为高阶无穷小。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-1-i3', sectionId: 'tj-6-1', difficulty: 'intermediate', kind: 'choice', stem: '由 $y=x^2$、$x$ 轴、$x=1$ 围成的面积为', options: ['$\\dfrac{1}{3}$', '$1$', '$\\dfrac{2}{3}$', '$\\dfrac{1}{2}$'], answer: 'A', answerLatex: '\\dfrac{1}{3}', analysis: ['$\\int_0^1 x^2 dx=\\dfrac{1}{3}$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-1-i4', sectionId: 'tj-6-1', difficulty: 'intermediate', kind: 'choice', stem: '元素法的步骤是', options: ['取微元 → 积分', '求导 → 积分', '换元 → 求导', '积分 → 取微元'], answer: 'A', analysis: ['先取微元表达式，再在区间上积分。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-1-a1', sectionId: 'tj-6-1', difficulty: 'advanced', kind: 'choice', stem: '绕 $x$ 轴旋转体体积微元 $dV=$', options: ['$\\pi y^2\\,dx$', '$2\\pi y\\,dx$', '$y^2\\,dx$', '$\\pi y\\,dx$'], answer: 'A', analysis: ['圆盘法微元 $dV=\\pi y^2 dx$。'], source: '考研真题改编' },
+  { id: 'q-tj-6-1-a2', sectionId: 'tj-6-1', difficulty: 'advanced', kind: 'choice', stem: '$y=x\\ (0\\le x\\le 1)$ 绕 $x$ 轴旋转体体积为', options: ['$\\dfrac{\\pi}{3}$', '$\\dfrac{\\pi}{4}$', '$\\dfrac{\\pi}{2}$', '$\\dfrac{2\\pi}{3}$'], answer: 'A', answerLatex: '\\dfrac{\\pi}{3}', analysis: ['$V=\\pi\\int_0^1 x^2 dx=\\dfrac{\\pi}{3}$。'], source: '考研真题改编' },
+]
+
+const s62: Exercise[] = [
+  { id: 'q-tj-6-2-b1', sectionId: 'tj-6-2', difficulty: 'basic', kind: 'choice', stem: '$y=f(x)\\ge 0$ 绕 $x$ 轴旋转体体积 $V=$', options: ['$\\pi\\int_a^b y\\,dx$', '$2\\pi\\int_a^b y\\,dx$', '$\\int_a^b y^2\\,dx$', '$\\pi\\int_a^b y^2\\,dx$'], answer: 'D', analysis: ['圆盘法 $V=\\pi\\int y^2 dx$。'], source: '课程例题改编' },
+  { id: 'q-tj-6-2-b2', sectionId: 'tj-6-2', difficulty: 'basic', kind: 'blank', stem: '$y=\\sin x\\ (0\\le x\\le\\pi)$ 与 $x$ 轴围成面积为', answer: '2', answerLatex: '2', analysis: ['$\\int_0^{\\pi}\\sin x\\,dx=2$。'], source: '课程例题改编' },
+  { id: 'q-tj-6-2-i1', sectionId: 'tj-6-2', difficulty: 'intermediate', kind: 'choice', stem: '极坐标 $r=r(\\theta)$ 围成面积 $A=$', options: ['$\\int_\\alpha^\\beta r\\,d\\theta$', '$\\dfrac{1}{2}\\int_\\alpha^\\beta r^2\\,d\\theta$', '$\\pi\\int r^2\\,d\\theta$', '$\\dfrac{1}{2}\\int r\\,d\\theta$'], answer: 'B', analysis: ['极坐标面积微元 $\\dfrac{1}{2}r^2 d\\theta$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-2-i2', sectionId: 'tj-6-2', difficulty: 'intermediate', kind: 'choice', stem: '$y=x^2$ 与 $y=x$ 围成的面积为', options: ['$\\dfrac{1}{3}$', '$\\dfrac{1}{12}$', '$\\dfrac{1}{6}$', '$\\dfrac{1}{2}$'], answer: 'C', answerLatex: '\\dfrac{1}{6}', analysis: ['$\\int_0^1(x-x^2)dx=\\dfrac{1}{6}$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-2-i3', sectionId: 'tj-6-2', difficulty: 'intermediate', kind: 'choice', stem: '直角坐标弧长微元 $ds=$', options: ['$\\sqrt{1+y\'^2}\\,dx$', '$\\sqrt{1+y\'}\\,dx$', '$y\'\\,dx$', '$(1+y\'^2)\\,dx$'], answer: 'A', analysis: ['$ds=\\sqrt{1+y\'^2}\\,dx$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-2-i4', sectionId: 'tj-6-2', difficulty: 'intermediate', kind: 'choice', stem: '半径 $R$ 的球体积为', options: ['$\\dfrac{3}{4}\\pi R^3$', '$\\dfrac{2}{3}\\pi R^3$', '$4\\pi R^3$', '$\\dfrac{4}{3}\\pi R^3$'], answer: 'D', answerLatex: '\\dfrac{4}{3}\\pi R^3', analysis: ['$V=\\dfrac{4}{3}\\pi R^3$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-2-a1', sectionId: 'tj-6-2', difficulty: 'advanced', kind: 'choice', stem: '心形线 $r=a(1+\\cos\\theta)$ 围成的面积为', options: ['$3\\pi a^2$', '$2\\pi a^2$', '$\\dfrac{3}{2}\\pi a^2$', '$\\dfrac{1}{2}\\pi a^2$'], answer: 'C', answerLatex: '\\dfrac{3}{2}\\pi a^2', analysis: ['$A=\\dfrac{1}{2}\\int_0^{2\\pi}a^2(1+\\cos\\theta)^2 d\\theta=\\dfrac{3}{2}\\pi a^2$。'], source: '考研真题改编' },
+  { id: 'q-tj-6-2-a2', sectionId: 'tj-6-2', difficulty: 'advanced', kind: 'choice', stem: '摆线 $x=a(t-\\sin t),\\ y=a(1-\\cos t)$ 一拱与 $x$ 轴围成面积为', options: ['$\\pi a^2$', '$4\\pi a^2$', '$2\\pi a^2$', '$3\\pi a^2$'], answer: 'D', analysis: ['$A=a^2\\int_0^{2\\pi}(1-\\cos t)^2 dt=3\\pi a^2$。'], source: '考研真题改编' },
+]
+
+const s63: Exercise[] = [
+  { id: 'q-tj-6-3-b1', sectionId: 'tj-6-3', difficulty: 'basic', kind: 'choice', stem: '变力沿直线做功 $W=$', options: ['$\\int F\'(x)\\,dx$', '$F\'(x)$', '$\\int_a^b F(x)\\,dx$', '$F\\cdot x$'], answer: 'C', analysis: ['变力做功为力对位移的积分。'], source: '课程例题改编' },
+  { id: 'q-tj-6-3-b2', sectionId: 'tj-6-3', difficulty: 'basic', kind: 'choice', stem: '弹簧 $F=kx$，拉长 $x_0$ 做功 $W$ 等于', options: ['$\\dfrac{1}{2}kx_0^2$', '$2kx_0^2$', '$kx_0^2$', '$\\dfrac{1}{3}kx_0^2$'], answer: 'A', answerLatex: '\\dfrac{1}{2}kx_0^2', analysis: ['$W=\\int_0^{x_0}kx\\,dx=\\dfrac{1}{2}kx_0^2$。'], source: '课程例题改编' },
+  { id: 'q-tj-6-3-i1', sectionId: 'tj-6-3', difficulty: 'intermediate', kind: 'choice', stem: '液体静压力微元 $dP$ 等于', options: ['$\\rho\\cdot$面积', '$\\rho g\\cdot$面积', '$\\rho g\\cdot$深度$\\cdot$面积微元', '深度$\\cdot$面积'], answer: 'C', analysis: ['压强 $\\rho g h$ 乘面积微元得压力微元。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-3-i2', sectionId: 'tj-6-3', difficulty: 'intermediate', kind: 'blank', stem: '劲度系数 $k=100\\,\\text{N/m}$ 的弹簧拉长 $0.1\\,\\text{m}$ 做功____$\\text{J}$', answer: '0.5', answerLatex: '0.5', analysis: ['$W=\\dfrac{1}{2}\\cdot 100\\cdot 0.01=0.5$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-3-i3', sectionId: 'tj-6-3', difficulty: 'intermediate', kind: 'choice', stem: '质心坐标用____计算', options: ['面积', '静矩除以质量', '体积', '质量除以静矩'], answer: 'B', analysis: ['质心 $\\bar x=\\dfrac{\\text{静矩}}{\\text{质量}}$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-3-i4', sectionId: 'tj-6-3', difficulty: 'intermediate', kind: 'blank', stem: '均匀细杆长 $2$、线密度 $3$，其质量为', answer: '6', answerLatex: '6', analysis: ['质量 $=$ 线密度 $\\times$ 长 $=3\\times 2=6$。'], source: '课后习题·期末模拟' },
+  { id: 'q-tj-6-3-a1', sectionId: 'tj-6-3', difficulty: 'advanced', kind: 'choice', stem: '旋转曲面侧面积 $S=$', options: ['$\\int y\\,ds$', '$2\\pi\\int y\\,ds$', '$2\\pi\\int y\\,dx$', '$\\pi\\int y^2\\,dx$'], answer: 'B', analysis: ['侧面积 $S=2\\pi\\int y\\,ds$。'], source: '考研真题改编' },
+  { id: 'q-tj-6-3-a2', sectionId: 'tj-6-3', difficulty: 'advanced', kind: 'blank', stem: '变力 $F(x)=2x$ 从 $x=0$ 到 $x=2$ 做功为', answer: '4', answerLatex: '4', analysis: ['$W=\\int_0^2 2x\\,dx=[x^2]_0^2=4$。'], source: '考研真题改编' },
+]
+
+export const ch6: Exercise[] = [...s61, ...s62, ...s63]

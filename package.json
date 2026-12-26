@@ -1,0 +1,48 @@
+{
+  "name": "calculus-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Calculus Studio — 面向大学生的高等数学本地化学习平台",
+  "type": "module",
+  "scripts": {
+    "test:dynamic": "node scripts/test-dynamic.mjs",
+    "test:knowledge-graph": "node scripts/test-knowledge-graph.mjs",
+    "test:dut-chapters": "node scripts/test-dut-chapters.mjs",
+    "test:lab": "node scripts/test-lab.mjs",
+    "test:fullstack": "node scripts/test-fullstack.mjs",
+    "test:ai-tutor": "node scripts/test-ai-tutor.mjs",
+    "test:ai-reference": "node scripts/test-ai-reference.mjs",
+    "test:ai-history": "node scripts/test-ai-history.mjs",
+    "test:data-access": "node scripts/test-data-access.mjs",
+    "test:practice": "node scripts/test-practice.mjs",
+    "admin:init-owner": "node scripts/init-platform-owner.mjs",
+    "sync:solver": "node scripts/sync-solver-catalog.mjs",
+    "gen:outline": "node scripts/gen-course-outline.mjs",
+    "prebuild": "node scripts/gen-course-outline.mjs && node scripts/sync-solver-catalog.mjs",
+    "predev": "node scripts/gen-course-outline.mjs",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "katex": "^0.16.11",
+    "lucide-react": "^0.462.0",
+    "mupdf": "^1.28.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.20.5",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "^0.21.5",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11"
+  }
+}

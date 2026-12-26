@@ -1,0 +1,52 @@
+<svg width="880" height="262" viewBox="0 0 880 262" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Microsoft YaHei, sans-serif" style="max-width:880px;min-width:640px;display:block;margin:0 auto">
+      <rect x="1" y="1" width="878" height="260" rx="12" fill="#FFFFFF" stroke="#E3E8EF"/>
+      <text x="30" y="38" font-size="14" fill="#0A2540">当 x → 0<tspan baseline-shift="super" font-size="10">+</tspan> 时（x > 0），五个函数值从左到右增大：</text>
+      <text x="850" y="38" font-size="13" fill="#5B6B7F" text-anchor="end">x 增大方向 →</text>
+
+      <!-- 段间弧线：每段差 = x³/6 -->
+      <g fill="none" stroke="#B7791F" stroke-width="1.8">
+        <path d="M 181,128 Q 240,90 299,128"/>
+        <path d="M 311,128 Q 370,90 429,128"/>
+        <path d="M 441,128 Q 500,90 559,128"/>
+        <path d="M 571,128 Q 630,90 689,128"/>
+      </g>
+      <g font-size="12.5" font-weight="bold" fill="#B7791F" text-anchor="middle">
+        <text x="240" y="82">+ x<tspan baseline-shift="super" font-size="9">3</tspan>/6</text>
+        <text x="370" y="82">+ x<tspan baseline-shift="super" font-size="9">3</tspan>/6</text>
+        <text x="500" y="82">+ x<tspan baseline-shift="super" font-size="9">3</tspan>/6</text>
+        <text x="630" y="82">+ x<tspan baseline-shift="super" font-size="9">3</tspan>/6</text>
+      </g>
+
+      <!-- 主数轴 -->
+      <line x1="50" y1="140" x2="816" y2="140" stroke="#5B6B7F" stroke-width="2.2"/>
+      <polygon points="834,140 816,132 816,148" fill="#5B6B7F"/>
+
+      <!-- 节点：中心 x 用橙色，其余蓝色 -->
+      <g stroke="#ffffff" stroke-width="2">
+        <circle cx="175" cy="140" r="7" fill="#1D6AE5"/>
+        <circle cx="305" cy="140" r="7" fill="#1D6AE5"/>
+        <circle cx="435" cy="140" r="7" fill="#B7791F"/>
+        <circle cx="565" cy="140" r="7" fill="#1D6AE5"/>
+        <circle cx="695" cy="140" r="7" fill="#1D6AE5"/>
+      </g>
+
+      <!-- 函数名 -->
+      <g font-size="15.5" font-weight="bold" fill="#0A2540" text-anchor="middle">
+        <text x="175" y="174">arctan x</text>
+        <text x="305" y="174">sin x</text>
+        <text x="435" y="174" fill="#B7791F">x</text>
+        <text x="565" y="174">arcsin x</text>
+        <text x="695" y="174">tan x</text>
+      </g>
+
+      <!-- 各自的麦克劳林展开（取到三阶项） -->
+      <g font-size="12.5" fill="#5B6B7F" text-anchor="middle">
+        <text x="175" y="200">x − x<tspan baseline-shift="super" font-size="9">3</tspan>/3</text>
+        <text x="305" y="200">x − x<tspan baseline-shift="super" font-size="9">3</tspan>/6</text>
+        <text x="435" y="200">x</text>
+        <text x="565" y="200">x + x<tspan baseline-shift="super" font-size="9">3</tspan>/6</text>
+        <text x="695" y="200">x + x<tspan baseline-shift="super" font-size="9">3</tspan>/3</text>
+      </g>
+
+      <text x="440" y="240" font-size="12.5" fill="#5B6B7F" text-anchor="middle">节点下方的式子是各自的麦克劳林展开（取到三阶项），三阶项每差一个 x³/6，在数轴上就差一格</text>
+    </svg>
