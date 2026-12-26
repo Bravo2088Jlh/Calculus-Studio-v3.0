@@ -2,7 +2,10 @@
 
 面向大学生的高等数学学习平台：将三套课程体系、交互式数学实验、练习与错题复习、知识图谱、快速诊断、云端同步和 BYOK AI 导师整合在同一个 Web 应用中。
 
-**在线体验：** [Calculus Studio · 高等数学学习平台](https://calculus-studio-de8db7h3u5b.qoder.zone/)
+**在线体验：**
+
+- 完整网页版（账号同步、AI 导师、在线反馈、管理后台）：[Calculus Studio · 高等数学学习平台](https://calculus-studio-de8db7h3u5b.qoder.zone/)
+- GitHub Pages 静态版（公开静态站点，仅本机学习功能，详见下文说明）：[https://bravo2088jlh.github.io/Calculus-Studio-v3.0/](https://bravo2088jlh.github.io/Calculus-Studio-v3.0/)
 
 > 本项目是学习辅助工具，不是任何高校、教材出版方或教师的官方产品，也不代表相关机构提供授权或背书。
 
@@ -14,6 +17,7 @@
 - [系统架构](#系统架构)
 - [本地运行](#本地运行)
 - [测试与构建](#测试与构建)
+- [部署与 GitHub Pages 静态版](#部署与-github-pages-静态版)
 - [后端与 AI 配置](#后端与-ai-配置)
 - [项目结构](#项目结构)
 - [数据与隐私](#数据与隐私)
@@ -137,6 +141,15 @@ npm run build
 ```
 
 测试中的账号、密码、引导令牌、主密钥和 API Key 均为合成测试数据，不对应生产凭据。涉及外部模型的测试使用可控响应，不应在测试中写入真实用户密钥。
+
+## 部署与 GitHub Pages 静态版
+
+仓库内置 GitHub Actions 工作流 [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml)：推送到 `main` 分支或手动触发时，使用 Node.js 构建静态站点并发布到 GitHub Pages，站点地址为 [https://bravo2088jlh.github.io/Calculus-Studio-v3.0/](https://bravo2088jlh.github.io/Calculus-Studio-v3.0/)。
+
+- **子路径构建**：GitHub Pages 项目站点部署在 `/Calculus-Studio-v3.0/` 子路径。设置环境变量 `VITE_GITHUB_PAGES=true` 后，`npm run build` 会启用对应基路径、静态版模式，并关闭对云端接口的探测；本地开发与 Qoder 部署保持根路径 `/`，不受影响。
+- **SPA 深链回退**：工作流会把 `dist/index.html` 复制为 `dist/404.html` 并生成 `.nojekyll`，因此直接访问 `/solver`、`/formula-reference` 等前端路由也能正常进入应用。
+- **功能范围**：GitHub Pages 是纯静态托管，不携带同源后端。三套课程与知识卡片、例题、习题与随机化题库、错题本、知识图谱、快速诊断、六个数学实验室、公式速查和引导解题都可以直接使用；学习记录、偏好和诊断报告只保存在当前浏览器的本地存储中，可通过 JSON 导入导出备份。
+- **不可用功能**：账号注册登录与跨设备云同步、BYOK AI 导师、在线反馈和管理后台需要服务端 Function 与数据库，请在[完整网页版](https://calculus-studio-de8db7h3u5b.qoder.zone/)使用。AI 导师不内置共享密钥，需要用户自行配置模型服务与 API Key。
 
 ## 后端与 AI 配置
 
