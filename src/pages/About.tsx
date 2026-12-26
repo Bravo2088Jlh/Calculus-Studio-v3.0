@@ -38,7 +38,7 @@ function describeFeedbackError(cause: unknown) {
 }
 
 function FeedbackSection() {
-  const { user, authLoading, localMode, notify } = useApp()
+  const { user, authLoading, localMode, staticHosting, notify } = useApp()
   const location = useLocation()
   const [category, setCategory] = useState<FeedbackCategory>('content')
   const [content, setContent] = useState('')
@@ -99,7 +99,7 @@ function FeedbackSection() {
       <div className="cs-card space-y-4 p-4">
         {localMode ? (
           <p className="text-[15px] leading-relaxed text-ink-soft">
-            当前打开的是本机桌面版，不连接云端账号；在线反馈渠道在部署的网页版中提供。
+            当前打开的是{staticHosting ? 'GitHub Pages 静态版，不连接云端服务与 AI 后端' : '本机桌面版，不连接云端账号'}；在线反馈渠道在{staticHosting ? '完整' : '部署的'}网页版中提供。
           </p>
         ) : authLoading ? (
           <p role="status" className="flex items-center gap-2 text-[15px] text-ink-mute">

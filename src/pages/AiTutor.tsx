@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { aiStore, useAi } from '@/services/ai'
+import { useApp } from '@/context/AppContext'
 
 // 聊天与资源选择器会拉起全站引用语料，改为页面框架渲染后再加载。
 const AiChat = lazy(() => import('@/components/ai/AiChat').then(module => ({ default: module.AiChat })))
@@ -54,6 +55,7 @@ function ConversationList() {
 
 export default function AiTutor() {
   const { byok, conversations, needsLogin, hosted } = useAi()
+  const { staticHosting } = useApp()
 
   useEffect(() => {
     void aiStore.probe()
@@ -66,7 +68,7 @@ export default function AiTutor() {
         eyebrow="AI 导师"
         title="AI 导师"
         description="使用你自己的模型服务与 API Key（BYOK）。费用在你的服务商账号结算，本站不代付；对话只保存在本机，不同步到云端。"
-        badge={byok?.configured ? <Badge tone="success">已配置 {byok.connections.length} 家服务商</Badge> : <Badge tone="warning">未配置模型服务</Badge>}
+        badge={!hosted ? <Badge tone="neutral">{staticHosting ? '静态版暂不可用' : '离线版暂不可用'}</Badge> : byok?.configured ? <Badge tone="success">已配置 {byok.connections.length} 家服务商</Badge> : <Badge tone="warning">未配置模型服务</Badge>}
         action={
           <>
             <Button variant="secondary" size="sm" onClick={() => aiStore.newConversation()}>
@@ -114,7 +116,7 @@ export default function AiTutor() {
                   <p>今日调用 {byok.usage.calls}/{byok.usage.limit} 次，单次输入 ≤ {byok.limits.inputChars} 字，同时最多 2 条流式回答。</p>
                   <p className="mt-1">密钥经服务端 AES-GCM 加密保存，浏览器只回显尾号；管理员无法查看。</p>
                 </>
-              : <p>{needsLogin ? '登录后才能保存模型配置。' : hosted ? '正在读取模型服务状态…' : '本机桌面版不提供云端 AI 服务。'}</p>}
+              : <p>{needsLogin ? '登录后才能保存模型配置。' : hosted ? '正在读取模型服务状态…' : (staticHosting ? 'GitHub Pages 静态版不提供云端 AI 服务。' : '本机桌面版不提供云端 AI 服务。')}</p>}
             <p className="mt-1">
               <Link to="/settings#ai" className="text-accent-solid hover:underline">前往设置</Link>
               {' '}可随时更换或彻底删除密钥。

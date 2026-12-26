@@ -12,6 +12,7 @@ import { FormulaDisplay } from '@/components/formula/FormulaDisplay'
 import { AiAskButton } from '@/components/ai/AiAskButton'
 import { formulaReference } from '@/services/aiReference'
 import { ContentQualityNote } from '@/components/ui/ContentQualityNote'
+import { assetUrl } from '@/utils/assetUrl'
 
 const INITIAL_GROUPS = 8
 const LOAD_GROUPS = 12
@@ -150,7 +151,7 @@ function GroupCard({
 
       {group.figure && (
         <figure className="mt-3.5 overflow-x-auto rounded-lg border border-line bg-paper px-4 py-3">
-          <img src={group.figure.src} alt={`${group.title} 示意图`} className="cs-figure mx-auto w-full max-w-[760px]" />
+          <img src={assetUrl(group.figure.src)} alt={`${group.title} 示意图`} className="cs-figure mx-auto w-full max-w-[760px]" />
           <figcaption className="mt-2 text-center text-[14.5px] leading-relaxed text-ink-mute">
             <MathText text={group.figure.caption} />
           </figcaption>

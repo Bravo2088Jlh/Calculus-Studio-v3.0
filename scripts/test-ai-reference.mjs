@@ -22,7 +22,7 @@ const result = buildSync({
   minifyIdentifiers: true,
   tsconfig: 'tsconfig.app.json',
   loader: { '.css': 'empty', '.ttf': 'empty', '.woff': 'empty', '.woff2': 'empty' },
-  define: { 'process.env.NODE_ENV': '"production"' },
+  define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env.BASE_URL': '"/"', 'import.meta.env.VITE_GITHUB_PAGES': '""' },
   logLevel: 'silent',
 })
 new Function('require', result.outputFiles[0].text)(createRequire(import.meta.url))

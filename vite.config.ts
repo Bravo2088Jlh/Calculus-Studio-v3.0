@@ -4,6 +4,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
+// GitHub Pages 项目站点部署在 /<仓库名>/ 子路径；仅在 Pages 构建时启用，本地开发与 Qoder 部署保持根路径。
+const githubPages = process.env.VITE_GITHUB_PAGES === 'true'
 
 /**
  * 单入口 SPA 里，被多个懒加载路由共享的教材/习题数据会被 Rollup 提升进入口 chunk；
@@ -33,6 +35,7 @@ function manualChunks(id: string): string | undefined {
 }
 
 export default defineConfig({
+  base: githubPages ? '/Calculus-Studio-v3.0/' : '/',
   plugins: [react()],
   resolve: {
     alias: { '@': path.resolve(root, 'src') },

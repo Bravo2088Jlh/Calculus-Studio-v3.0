@@ -18,6 +18,7 @@ import { Badge } from '@/components/ui/Badge'
 import { AiAskButton } from '@/components/ai/AiAskButton'
 import { cardReference } from '@/services/aiReference'
 import { formatSource } from '@/services/sourceLabel'
+import { assetUrl } from '@/utils/assetUrl'
 
 const KIND_TONE: Record<CardKind, 'info' | 'brand' | 'success' | 'neutral' | 'warning'> = {
   definition: 'info',
@@ -107,7 +108,7 @@ export function CardView({ card, studied, onToggleStudied, onJumpExamples, conte
 
       {!!card.figure && (
         <figure className="mt-3.5 rounded-lg border border-line bg-paper px-4 py-3">
-          <img src={card.figure.src} alt={`${card.title} 示意图`} className="cs-figure mx-auto w-full max-w-[600px]" />
+          <img src={assetUrl(card.figure.src)} alt={`${card.title} 示意图`} className="cs-figure mx-auto w-full max-w-[600px]" />
           <figcaption className="mt-2 text-center text-[14.5px] leading-relaxed text-ink-mute">
             <MathText text={card.figure.caption} />
           </figcaption>

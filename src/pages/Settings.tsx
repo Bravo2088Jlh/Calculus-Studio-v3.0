@@ -20,12 +20,12 @@ import { AiByokForm } from '@/components/ai/AiByokForm'
 import { aiStore, useAi } from '@/services/ai'
 
 export default function Settings() {
-  const { prefs, updatePrefs, notify, user, localMode } = useApp()
+  const { prefs, updatePrefs, notify, user, localMode, staticHosting } = useApp()
   const themeMode = useThemeMode()
   const themePreference = useThemePreference()
   const [defaultUni, setDefaultUni] = useState(prefs.defaultUniversity ?? '')
   useEffect(() => setDefaultUni(prefs.defaultUniversity ?? ''), [prefs.defaultUniversity])
-  const [service, setService] = useState<'checking' | 'local' | 'dev' | 'stopped'>('checking')
+  const [service, setService] = useState<'checking' | 'local' | 'dev' | 'stopped' | 'static'>(staticHosting ? 'static' : 'checking')
   const shutdownToken = useRef('')
   const [importStrategy, setImportStrategy] = useState<ImportStrategy>('merge')
   const [importStatus, setImportStatus] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null)
@@ -44,6 +44,10 @@ export default function Settings() {
   }, [hash])
 
   useEffect(() => {
+    if (staticHosting) {
+      setService('static')
+      return
+    }
     let active = true
     fetch('/__cs/health')
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error('unsupported'))))
@@ -57,7 +61,7 @@ export default function Settings() {
     return () => {
       active = false
     }
-  }, [])
+  }, [staticHosting])
 
   const stopService = async () => {
     try {
@@ -107,7 +111,7 @@ export default function Settings() {
 
       {/* 个人偏好 */}
       <section className="cs-card p-4 sm:p-5">
-        <SectionHeader title="个人偏好" description={localMode ? '本机版偏好只保存在这台电脑，不连接云端。' : user ? '偏好会随当前登录账号同步到云端。' : '偏好保存在本机；登录账号后可同步到云端。'} />
+        <SectionHeader title="个人偏好" description={localMode ? (staticHosting ? '静态版偏好只保存在本机浏览器，不连接云端。' : '本机版偏好只保存在这台电脑，不连接云端。') : user ? '偏好会随当前登录账号同步到云端。' : '偏好保存在本机；登录账号后可同步到云端。'} />
         <div className="grid gap-4 sm:grid-cols-2">
           <FilterSelect
             label="默认教材版本"
@@ -155,23 +159,31 @@ export default function Settings() {
           title="AI 导师 · 模型与密钥"
           description="自带模型服务与 API Key（BYOK）。推理费用在你自己的服务商账号结算，本站不代付；未配置时全部学习功能照常可用。"
         />
-        <AiByokForm />
-        <p className="mt-3 text-[13px] leading-relaxed text-ink-faint">
-          密钥经 HTTPS 提交后由服务端 AES-GCM 加密保存，页面只回显尾号，管理员也无法查看；对话仅存本机，不同步到云端。
-          配置完成后可在任意题目或卡片旁点 <Sparkles size={12} className="inline align-[-1px]" /> 图标提问，或进入
-          <Link to="/ai-tutor" className="mx-1 text-accent-solid hover:underline">AI 导师页面</Link>。
-        </p>
+        {staticHosting ? (
+          <p className="rounded-[10px] border border-line bg-paper px-4 py-3 text-[14px] leading-relaxed text-ink-mute">
+            当前为 GitHub Pages 静态版，不连接云端 AI 服务；如需配置模型与使用 AI 导师，请前往完整网页版。学习、练习与数据分析功能不受影响。
+          </p>
+        ) : (
+          <>
+            <AiByokForm />
+            <p className="mt-3 text-[13px] leading-relaxed text-ink-faint">
+              密钥经 HTTPS 提交后由服务端 AES-GCM 加密保存，页面只回显尾号，管理员也无法查看；对话仅存本机，不同步到云端。
+              配置完成后可在任意题目或卡片旁点 <Sparkles size={12} className="inline align-[-1px]" /> 图标提问，或进入
+              <Link to="/ai-tutor" className="mx-1 text-accent-solid hover:underline">AI 导师页面</Link>。
+            </p>
+          </>
+        )}
       </section>
 
       {/* 数据与后端 */}
       <section className="cs-card p-4 sm:p-5">
-        <SectionHeader title="运行环境" description="程序运行于本机，学习数据仅保存在当前浏览器。" />
+        <SectionHeader title="运行环境" description={staticHosting ? 'GitHub Pages 静态部署：不连接云端后端，学习数据仅保存在当前浏览器。' : '程序运行于本机，学习数据仅保存在当前浏览器。'} />
         <details className="rounded-[10px] border border-line bg-paper px-4 py-3">
           <summary className="cs-focus cursor-pointer list-none text-[14px] font-medium text-ink-mute hover:text-ink">运行环境说明</summary>
           <ul className="mt-3 divide-y divide-line">
           {[
-            { icon: Database, name: '云端数据库', desc: '账号学习记录与偏好同步', status: localMode ? '网页版可用' : user ? '已连接' : '登录后连接' },
-            { icon: Sparkles, name: 'AI 导师服务', desc: '自带模型服务与 API Key（BYOK）', status: byok?.configured ? `已配置 ${byok.connections.length} 家` : '未配置' },
+            { icon: Database, name: '云端数据库', desc: '账号学习记录与偏好同步', status: localMode ? '完整网页版可用' : user ? '已连接' : '登录后连接' },
+            { icon: Sparkles, name: 'AI 导师服务', desc: '自带模型服务与 API Key（BYOK）', status: staticHosting ? '完整网页版可用' : byok?.configured ? `已配置 ${byok.connections.length} 家` : '未配置' },
             { icon: Globe, name: '内容同步', desc: '教材资料导入与版本更新', status: '未接入' },
           ].map((s) => (
             <li key={s.name} className="flex items-center gap-3.5 py-3.5 first:pt-0 last:pb-0">
@@ -193,10 +205,10 @@ export default function Settings() {
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-medium text-ink">本地服务</span>
-            <span className="block text-[14px] text-ink-mute">程序运行于本机，学习偏好仅保存于本机浏览器</span>
+            <span className="block text-[14px] text-ink-mute">{staticHosting ? 'GitHub Pages 静态托管，不运行服务端进程' : '程序运行于本机，学习偏好仅保存于本机浏览器'}</span>
           </span>
           <Badge tone={service === 'local' ? 'success' : service === 'stopped' ? 'danger' : 'neutral'}>
-            {service === 'checking' ? '检测中' : service === 'local' ? '运行中' : service === 'dev' ? '开发模式' : '已停止'}
+            {service === 'checking' ? '检测中' : service === 'local' ? '运行中' : service === 'dev' ? '开发模式' : service === 'static' ? '静态托管' : '已停止'}
           </Badge>
           {service === 'local' && (
             <Button variant="secondary" size="sm" onClick={stopService}>

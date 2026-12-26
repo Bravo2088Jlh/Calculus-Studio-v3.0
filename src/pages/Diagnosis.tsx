@@ -80,7 +80,7 @@ function ConceptStateRow({ state }: { state: DiagnosisConceptState }) {
 }
 
 export default function DiagnosisPage() {
-  const { prefs, user, localMode, notify } = useApp()
+  const { prefs, user, localMode, staticHosting, notify } = useApp()
   const [params, setParams] = useSearchParams()
   const engine = useLearningEngine()
   const learning = useLearning()
@@ -522,7 +522,7 @@ export default function DiagnosisPage() {
             {user
               ? '本次报告与作答记录已保存到你的账号，登录其他设备后可继续查看；记录同时作为贝叶斯掌握度的作答证据。'
               : localMode
-                ? '本次报告已保存到本机；本机版不连接云端账号。'
+                ? (staticHosting ? '本次报告已保存到本机浏览器；静态版不连接云端账号。' : '本次报告已保存到本机；本机版不连接云端账号。')
                 : '本次报告已保存在本机浏览器；登录后可跨设备同步并回看历史。'}
             {!user && !localMode && (
               <Link to="/login" className="cs-focus ml-1 inline-flex items-center gap-1 rounded font-medium text-accent hover:underline">

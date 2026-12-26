@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { storage } from './storage'
-import { isLocalDesktop } from './runtime'
+import { isLocalDesktop, isStaticHosting } from './runtime'
 
 const API = '/functions/v1/app/api'
 const CHAT_KEY = 'ai.conversations.v1'
@@ -323,7 +323,8 @@ function loadConversations(): Conversation[] {
 export const AI_ERROR_TEXT: Record<string, string> = {
   login_required: '请先登录账号，再配置你自己的模型服务。',
   session_expired: '登录状态已过期，请重新登录后继续。',
-  local_desktop: '本机桌面版不携带云端 AI 服务，请在网页版使用 AI 导师。',
+  local_desktop: '本机离线版不携带云端 AI 服务，请使用完整网页版使用 AI 导师。',
+  static_hosting: 'GitHub Pages 静态版不连接云端 AI 服务，请在完整网页版使用 AI 导师。',
   byok_encryption_unavailable: '本站尚未配置密钥加密能力，AI 推理已停用；密钥不会被明文保存。',
   byok_not_configured: '还没有配置模型服务，请先在设置里填写服务商与 API Key。',
   byok_revoked: '该 API Key 已被撤销，请重新保存后再试。',
@@ -541,7 +542,7 @@ export const aiStore = {
     if (!state.probed) {
       const local = await isLocalDesktop()
       if (local) {
-        commit({ probed: true, hosted: false, loadError: AI_ERROR_TEXT.local_desktop })
+        commit({ probed: true, hosted: false, loadError: isStaticHosting() ? AI_ERROR_TEXT.static_hosting : AI_ERROR_TEXT.local_desktop })
         return
       }
       commit({ probed: true, hosted: true })
@@ -709,7 +710,7 @@ export const aiStore = {
     if (!content) return
     if (state.streaming) return
     if (!state.hosted) {
-      commit({ error: AI_ERROR_TEXT.local_desktop })
+      commit({ error: isStaticHosting() ? AI_ERROR_TEXT.static_hosting : AI_ERROR_TEXT.local_desktop })
       return
     }
     if (content.length > (state.byok?.limits.inputChars ?? 6000)) {

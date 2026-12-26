@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/Badge'
 import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher'
 
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
-  const { user, localMode } = useApp()
+  const { user, localMode, staticHosting } = useApp()
 
   return (
     <div className="cs-sidebar flex h-full flex-col bg-paper-raised">
@@ -75,8 +75,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             <HardDrive size={15} />
           </span>
           <span className="min-w-0">
-            <span className="block font-medium text-ink-soft">{localMode ? '本机离线版' : user ? user.display_name : '未登录 · 访客模式'}</span>
-            <span className="block text-[12px] text-ink-faint">{localMode ? '账号同步需使用网页版' : user ? `已登录 · ${user.username}` : '学习记录保存在本机'}</span>
+            <span className="block font-medium text-ink-soft">{localMode ? (staticHosting ? 'GitHub Pages 静态版' : '本机离线版') : user ? user.display_name : '未登录 · 访客模式'}</span>
+            <span className="block text-[12px] text-ink-faint">{localMode ? (staticHosting ? '学习记录保存在本机' : '账号同步需使用网页版') : user ? `已登录 · ${user.username}` : '学习记录保存在本机'}</span>
           </span>
         </div>
       </div>

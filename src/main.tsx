@@ -11,6 +11,8 @@ import './index.css'
 startClockTheme()
 
 const root = ReactDOM.createRoot(document.getElementById('root')!)
+// 与 Vite 的 base 保持一致：根路径部署为 `/`，GitHub Pages 项目站点为 `/Calculus-Studio-v3.0`。
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
 
 /**
  * 旧题库档案（含动态题恢复）不阻塞首屏：渲染完成后再按需加载题库模块。
@@ -35,7 +37,7 @@ async function startApp() {
   const localMode = await isLocalDesktop()
   root.render(
     <React.StrictMode>
-      <BrowserRouter future={{ v7_relativeSplatPath: true }}>
+      <BrowserRouter basename={basename} future={{ v7_relativeSplatPath: true }}>
         <AppProvider localMode={localMode} initialAuthPending={!localMode}>
           <App />
         </AppProvider>

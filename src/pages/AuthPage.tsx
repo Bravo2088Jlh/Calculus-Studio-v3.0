@@ -8,7 +8,7 @@ import { UNIVERSITIES } from '@/data/universities'
 import type { UniversityId } from '@/types'
 
 export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
-  const { user, authLoading, localMode, login, register, updatePrefs } = useApp()
+  const { user, authLoading, localMode, staticHosting, login, register, updatePrefs } = useApp()
   const navigate = useNavigate()
   const location = useLocation()
   const from = (location.state as { from?: unknown } | null)?.from
@@ -24,20 +24,23 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   if (localMode) return (
     <PageContainer className="animate-fade-up mx-auto max-w-[480px] space-y-5 py-8">
       <div>
-        <div className="cs-eyebrow mb-2">本机桌面版</div>
-        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-brand">此版本不连接云端账号</h1>
+        <div className="cs-eyebrow mb-2">{staticHosting ? 'GitHub Pages 静态版' : '本机桌面版'}</div>
+        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-brand">{staticHosting ? '静态网页版不连接云端账号' : '此版本不连接云端账号'}</h1>
         <p className="mt-2 text-[15px] leading-relaxed text-ink-mute">
-          当前打开的是保存在这台电脑上的离线版本：课程、题库、知识图谱、实验室与本机学习记录都可正常使用。
-          账号登录、跨设备同步与云端备份只在部署的网页版中提供。
+          {staticHosting
+            ? '当前为 GitHub Pages 静态部署：课程、题库、知识图谱、实验室与本机学习记录都可正常使用。账号登录、跨设备同步、AI 导师与在线反馈只在完整网页版中提供。'
+            : '当前打开的是保存在这台电脑上的离线版本：课程、题库、知识图谱、实验室与本机学习记录都可正常使用。账号登录、跨设备同步与云端备份只在部署的网页版中提供。'}
         </p>
       </div>
       <div className="cs-card space-y-3 p-5">
         <p className="text-[14px] leading-relaxed text-ink-soft">
-          学习数据只写在这台电脑的浏览器中。更换电脑、清理浏览器数据前，请先导出备份。
+          {staticHosting
+            ? '学习数据只写在你当前浏览器的本地存储中。更换设备、清理浏览器数据前，请先导出备份。'
+            : '学习数据只写在这台电脑的浏览器中。更换电脑、清理浏览器数据前，请先导出备份。'}
         </p>
         <div className="flex flex-wrap gap-2">
           <Button to="/">返回学习</Button>
-          <Button to="/settings" variant="secondary">导出本机备份</Button>
+          <Button to="/settings" variant="secondary">{staticHosting ? '导出学习备份' : '导出本机备份'}</Button>
         </div>
       </div>
     </PageContainer>

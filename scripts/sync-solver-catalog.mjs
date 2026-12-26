@@ -16,6 +16,7 @@ const compiled = buildSync({
   bundle: true,
   platform: 'node',
   format: 'cjs',
+  define: { 'import.meta.env.BASE_URL': '"/"', 'import.meta.env.VITE_GITHUB_PAGES': '""' },
   write: false,
 })
 const bundled = { exports: {} }

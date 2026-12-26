@@ -28,6 +28,7 @@ import { canGuideExercise, solverPathFor } from '@/services/solverBridge'
 import { mainCardForSection, reviewUrlForSection, sectionLinks } from '@/services/knowledgeLinks'
 import { gradeBlank, gradeChoice, OPTION_LETTERS } from './grading'
 import { ErratumNotice } from './ErratumNotice'
+import { assetUrl } from '@/utils/assetUrl'
 import { AiAskButton } from '@/components/ai/AiAskButton'
 import { exerciseReference } from '@/services/aiReference'
 import { GuidedSolvePanel } from './GuidedSolvePanel'
@@ -204,7 +205,7 @@ export function ExerciseCard({
 
         {!!ex.figure && (
           <figure className="mt-3 rounded-lg border border-line bg-paper px-4 py-3">
-            <img src={ex.figure.src} alt="题目示意图" className="cs-figure mx-auto w-full max-w-[520px]" />
+            <img src={assetUrl(ex.figure.src)} alt="题目示意图" className="cs-figure mx-auto w-full max-w-[520px]" />
             {ex.figure.caption && (
               <figcaption className="mt-2 text-center text-[14.5px] leading-relaxed text-ink-mute">
                 <MathText text={ex.figure.caption} />

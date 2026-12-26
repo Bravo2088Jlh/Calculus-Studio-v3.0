@@ -8,7 +8,7 @@ import { getUniversity } from '@/data/universities'
 import { SearchBar } from '@/components/ui/SearchBar'
 
 export function Header({ onMenuClick }: { onMenuClick: () => void }) {
-  const { user, localMode } = useApp()
+  const { user, localMode, staticHosting } = useApp()
   const { pathname } = useLocation()
   const nav = findNav(pathname)
   const uniMatch = pathname.match(/^\/universities\/([^/]+)/)
@@ -90,8 +90,8 @@ export function Header({ onMenuClick }: { onMenuClick: () => void }) {
           onMouseEnter={() => prefetchRoute(user ? '/account' : '/login')}
           onFocus={() => prefetchRoute(user ? '/account' : '/login')}
           className="cs-focus rounded-lg p-2 text-ink-soft transition-colors hover:bg-paper-sunken"
-          aria-label={localMode ? '本机版账号说明' : user ? '个人中心' : '登录或注册'}
-          title={localMode ? '本机版不连接云端账号' : user ? `个人中心 · ${user.username}` : '登录或注册'}
+          aria-label={localMode ? (staticHosting ? '静态版账号说明' : '本机版账号说明') : user ? '个人中心' : '登录或注册'}
+          title={localMode ? (staticHosting ? '静态版不连接云端账号' : '本机版不连接云端账号') : user ? `个人中心 · ${user.username}` : '登录或注册'}
         >
           <UserRound size={18} />
         </Link>

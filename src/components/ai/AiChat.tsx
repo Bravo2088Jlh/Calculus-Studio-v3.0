@@ -13,6 +13,7 @@ import { promptsFor, resolveShortPhrase } from '@/services/aiReference'
 import { AiMarkdown, markdownToPlainText } from './AiMarkdown'
 import { AiReferenceBar } from './AiReferenceBar'
 import { AiByokForm } from './AiByokForm'
+import { isStaticHosting } from '@/services/runtime'
 
 const MODE_ORDER = ['explain', 'heuristic', 'solve', 'wrong-analysis', 'drill', 'review'] as const
 
@@ -142,7 +143,11 @@ export function AiChat({ variant = 'panel' }: { variant?: 'panel' | 'page' }) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
         <AlertTriangle size={22} className="text-warning" />
-        <p className="text-[15px] leading-relaxed text-ink-soft">本机桌面版不携带云端函数服务，AI 导师需在网页版使用；学习、练习等功能不受影响。</p>
+        <p className="text-[15px] leading-relaxed text-ink-soft">
+          {isStaticHosting()
+            ? 'GitHub Pages 静态版不连接云端 AI 服务，AI 导师请在完整网页版使用；学习、练习等功能不受影响。'
+            : '本机桌面版不携带云端函数服务，AI 导师需在网页版使用；学习、练习等功能不受影响。'}
+        </p>
       </div>
     )
   }

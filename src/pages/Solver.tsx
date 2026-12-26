@@ -1,7 +1,7 @@
 import { BackLink } from '@/components/ui/BackLink'
 import { SolverDirectory } from './SolverDirectory'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Compass, ExternalLink, RotateCcw } from 'lucide-react'
 import { PageContainer } from '@/components/layout/PageContainer'
 import { PageHeader } from '@/components/layout/PageHeader'
@@ -152,10 +152,10 @@ export default function Solver() {
             <RotateCcw size={14} />
             重做本题
           </Button>
-          <a href={deepLink} target="_blank" rel="noreferrer" className={buttonStyles('secondary', 'sm')}>
+          <Link to={deepLink} target="_blank" rel="noreferrer" className={buttonStyles('secondary', 'sm')}>
             <ExternalLink size={14} />
             新窗口打开
-          </a>
+          </Link>
         </div>
       </div>
 

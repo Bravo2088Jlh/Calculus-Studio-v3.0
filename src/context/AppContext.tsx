@@ -12,6 +12,7 @@ import type { UserPreferences } from '@/types'
 import { storage } from '@/services/storage'
 import { readLocalPreferences } from '@/services/prefs'
 import { auth, type AccountUser } from '@/services/auth'
+import { isStaticHosting } from '@/services/runtime'
 
 type DataSyncModule = typeof import('@/services/dataSync')
 
@@ -45,6 +46,7 @@ interface AppContextValue {
   authLoading: boolean
   sessionUnconfirmed: boolean
   localMode: boolean
+  staticHosting: boolean
   retrySession: () => Promise<void>
   dismissSessionNotice: () => void
   login: (username: string, password: string) => Promise<AccountUser>
@@ -71,6 +73,7 @@ function mergePreferences(stored: Record<string, unknown>): UserPreferences {
 
 export function AppProvider({ children, localMode = false, initialAuthPending = false }: { children: ReactNode; localMode?: boolean; initialAuthPending?: boolean }) {
   const [prefs, setPrefs] = useState<UserPreferences>(() => mergePreferences(readLocalPreferences()))
+  const staticHosting = isStaticHosting()
   const [user, setUser] = useState<AccountUser | null>(() => auth.getUser())
   const [authLoading, setAuthLoading] = useState(initialAuthPending)
   const [sessionUnconfirmed, setSessionUnconfirmed] = useState(false)
@@ -191,6 +194,7 @@ export function AppProvider({ children, localMode = false, initialAuthPending = 
       authLoading,
       sessionUnconfirmed,
       localMode,
+      staticHosting,
       retrySession,
       dismissSessionNotice,
       login,
@@ -200,7 +204,7 @@ export function AppProvider({ children, localMode = false, initialAuthPending = 
       changePassword,
       refreshUser,
     }),
-    [prefs, updatePrefs, notify, user, authLoading, sessionUnconfirmed, localMode, retrySession, dismissSessionNotice, login, adminLogin, register, logout, changePassword, refreshUser],
+    [prefs, updatePrefs, notify, user, authLoading, sessionUnconfirmed, localMode, staticHosting, retrySession, dismissSessionNotice, login, adminLogin, register, logout, changePassword, refreshUser],
   )
 
   return (

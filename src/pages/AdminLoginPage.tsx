@@ -6,7 +6,7 @@ import { isAdminUser } from '@/services/admin'
 import { Button } from '@/components/ui/Button'
 
 export default function AdminLoginPage() {
-  const { user, authLoading, localMode, adminLogin } = useApp()
+  const { user, authLoading, localMode, staticHosting, adminLogin } = useApp()
   const navigate = useNavigate()
   const location = useLocation()
   const expired = Boolean((location.state as { expired?: boolean } | null)?.expired)
@@ -19,8 +19,8 @@ export default function AdminLoginPage() {
     <main className="flex min-h-full items-center justify-center bg-paper px-4 py-10">
       <section className="cs-card w-full max-w-[440px] space-y-4 p-6">
         <ShieldCheck size={30} className="text-ink-mute" />
-        <h1 className="text-[24px] font-semibold text-brand">本机桌面版不连接管理后台</h1>
-        <p className="text-[15px] leading-relaxed text-ink-mute">管理员入口只在使用服务端账号的网页版中提供。本机版本不包含云端用户数据。</p>
+        <h1 className="text-[24px] font-semibold text-brand">{staticHosting ? '静态版不连接管理后台' : '本机桌面版不连接管理后台'}</h1>
+        <p className="text-[15px] leading-relaxed text-ink-mute">{staticHosting ? '管理员入口只在连接服务端账号的完整网页版中提供。静态版本不包含云端用户数据。' : '管理员入口只在使用服务端账号的网页版中提供。本机版本不包含云端用户数据。'}</p>
         <Button to="/" variant="secondary">返回学习</Button>
       </section>
     </main>

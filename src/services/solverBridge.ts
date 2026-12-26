@@ -261,7 +261,7 @@ export function canGuideExercise(e: Exercise) {
 }
 
 /** solver 单文件页面的站内路径（public/solver/calculus-solver.html） */
-export const SOLVER_SRC = '/solver/calculus-solver.html'
+export const SOLVER_SRC = `${import.meta.env.BASE_URL}solver/calculus-solver.html`
 
 /** 题目卡片入口地址 */
 export function solverPathFor(problemId: string) {
